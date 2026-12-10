@@ -174,6 +174,9 @@ class NormalizeTests(unittest.TestCase):
 
         def runner(args, **kwargs):
             calls.append(args[1])
+            if args[1] == "usage":
+                # CodexBar 0.86 rejects --provider with an empty value; without the flag it reads every enabled provider.
+                self.assertEqual(args[2:], ["--json"])
 
             class Result:
                 stdout = json.dumps(fixture("codexbar-usage.json")[:2] if args[1] == "usage" else [])

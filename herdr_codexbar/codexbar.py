@@ -339,7 +339,8 @@ def normalize(raw, names=None, now=None, plans=None):
 
 
 def poll(runner=subprocess.run):
-    raw = run_json(["usage", "--provider", "", "--json"], runner)
+    # Without --provider CodexBar reads every provider enabled in its app; 0.86 rejects the empty provider that meant this before.
+    raw = run_json(["usage", "--json"], runner)
     # CodexBar counts etaSeconds from its answer, so the snapshot is dated then, not after the names below.
     now = datetime.now(timezone.utc)
     try:
